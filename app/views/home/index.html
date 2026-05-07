@@ -1,0 +1,70 @@
+<section class="entrada">
+      <div class="texto-entrada">
+        <span class="etiqueta">Plataforma de fretes para todo o Brasil</span>
+
+        <h2>Encontre o frete certo sem perder tempo na negociação.</h2>
+
+        <p>
+          A TransCarga conecta empresas, transportadoras e motoristas em uma
+          experiência simples: publique sua carga, receba propostas e acompanhe
+          tudo em um só lugar.
+        </p>
+
+        <div class="botoes-entrada">
+          <button id="btnFrete" class="botao botao-principal">
+            Solicitar frete agora
+          </button>
+
+          <button class="botao botao-secundario">
+            Sou motorista
+          </button>
+        </div>
+      </div>
+
+      <div class="card-cotacao" id="cotacao">
+        <h3>Cote seu frete</h3>
+        <p>Receba propostas de transporte</p>
+
+        <form id="formFrete">
+          <div class="linha">
+            <div>
+              <label>Origem</label>
+              <input type="text" placeholder="Ex: Mossoró, RN" required>
+            </div>
+
+            <div>
+              <label>Destino</label>
+              <input type="text" placeholder="Ex: Fortaleza, CE" required>
+            </div>
+          </div>
+
+          <label>Tipo de carga</label>
+          <select>
+            <option>Carga geral</option>
+            <option>Máquinas e equipamentos</option>
+            <option>Materiais de construção</option>
+            <option>Alimentos / perecíveis</option>
+          </select>
+
+          <div class="linha">
+            <div>
+              <label>Peso aproximado</label>
+              <input type="text" placeholder="Ex: 800 kg" required>
+            </div>
+
+            <div>
+              <label>WhatsApp</label>
+              <input id="whatsapp" type="text" placeholder="(00) 00000-0000" required>
+            </div>
+          </div>
+
+          <button type="submit" class="botao-enviar">
+            Receber propostas
+          </button>
+
+          <p class="mensagem" id="mensagem">
+            Solicitação enviada com sucesso!
+          </p>
+        </form>
+      </div>
+</section>

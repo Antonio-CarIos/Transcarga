@@ -1,0 +1,85 @@
+<%# app/views/devise/registrations/new.html.erb %>
+  <%= stylesheet_link_tag "login", "data-turbo-track": "reload" %>
+
+<main class="login-page">
+
+  <section class="login-container">
+
+    <div class="form-area">
+
+      <div class="logo">
+        <img src="<%= asset_path 'aba.ico' %>" alt="Logo TransCarga">
+
+        <div>
+          <h1>TransCarga</h1>
+          <p>Logística rápida e segura</p>
+        </div>
+      </div>
+
+      <%= form_for(
+        resource,
+        as: resource_name,
+        url: registration_path(resource_name),
+        html: { class: "form active" }
+      ) do |f| %>
+
+        <h2>Criar conta</h2>
+
+        <p class="subtitle">
+          Cadastre-se para solicitar ou oferecer fretes.
+        </p>
+
+        <%= render "devise/shared/error_messages",
+          resource: resource %>
+
+        <%= f.text_field :nome_completo,
+          placeholder: "Nome completo",
+          required: true,
+          autofocus: true %>
+
+        <%= f.email_field :email,
+          placeholder: "Email",
+          required: true,
+          autocomplete: "email" %>
+
+        <%= f.password_field :password,
+          placeholder: "Senha",
+          required: true,
+          autocomplete: "new-password" %>
+
+        <%= f.password_field :password_confirmation,
+          placeholder: "Confirmar senha",
+          required: true,
+          autocomplete: "new-password" %>
+
+        <button type="submit">
+          Cadastrar
+        </button>
+
+      <% end %>
+
+    </div>
+
+    <div class="side-area">
+
+      <div class="side-content">
+
+        <h2>
+          Bem-vindo de volta!
+        </h2>
+
+        <p>
+          Já possui conta? Entre para acompanhar seus fretes e propostas.
+        </p>
+
+        <%= link_to "Entrar",
+          new_session_path(resource_name),
+          class: "side-button" %>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</main>

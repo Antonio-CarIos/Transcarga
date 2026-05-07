@@ -1,0 +1,265 @@
+<%# app/views/dashboard/index.html.erb %> 
+ <main class="dashboard">
+
+    <aside class="sidebar">
+      <div class="logo">
+        <%= image_tag "aba.ico", alt: "Logo TransCarga" %>
+
+        <div>
+          <h1>TransCarga</h1>
+          <p>Painel ADM</p>
+        </div>
+      </div>
+
+      <nav class="menu">
+        <a href="dashboard.html" class="active">Dashboard</a>
+        <a href="">Cadastrar Frete</a>
+        <a href="listarFretes.html">Listar Fretes</a>
+        <a href="cadastrarUsuario.html">Cadastrar Usuário</a>
+        <a href="listarUsuarios.html">Listar Usuários</a>
+        <a class="text-decotarion:none" <%= link_to "Logout", destroy_user_session_path, data: { turbo_method: :delete }, class: "botao botao-principal", style: "text-decoration: none" %></a>
+      </nav>
+
+      <%= link_to "Sair", destroy_user_session_path, data: { turbo_method: :delete }, class: "logout" %>
+    </aside>
+
+    <section class="content">
+
+      <header class="topbar">
+        <div>
+          <h2>Bem-vindo, <%= current_user.nome_completo %></h2>
+          <p>Gerencie fretes, usuários e transportadoras da TransCarga.</p>
+        </div>
+
+        <button class="btn-primary" onclick="window.location.href='cadastrarFrete.html'">
+          + Novo Frete
+        </button>
+      </header>
+
+      <section class="cards">
+        <div class="card">
+          <span>Total de Fretes</span>
+          <h3 id="totalFretes">9</h3>
+          <p>Fretes cadastrados no sistema</p>
+        </div>
+
+        <div class="card yellow">
+          <span>Usuários</span>
+          <h3 id="totalUsuarios">7</h3>
+          <p>Administradores e usuários comuns</p>
+        </div>
+
+        <div class="card">
+          <span>Peso Total</span>
+          <h3 id="pesoTotal">191 kg</h3>
+          <p>Cargas registradas</p>
+        </div>
+
+        <div class="card">
+          <span>Transportadoras</span>
+          <h3 id="totalTransportadoras">6</h3>
+          <p>Empresas vinculadas aos fretes</p>
+        </div>
+      </section>
+
+      <section class="main-grid">
+
+        <div class="panel large">
+          <div class="panel-header">
+            <h3>Últimos Fretes</h3>
+            <a href="listarFretes.html">Ver todos</a>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Destino</th>
+                <th>Peso</th>
+                <th>Transportadora</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="fretesTabela">
+              <tr>
+                <td>#5</td>
+                <td>Mossoró</td>
+                <td>12 kg</td>
+                <td>TRD</td>
+                <td><span class="badge ativo">Ativo</span></td>
+              </tr>
+              <tr>
+                <td>#6</td>
+                <td>Areia Branca</td>
+                <td>100 kg</td>
+                <td>TRIDG</td>
+                <td><span class="badge pendente">Pendente</span></td>
+              </tr>
+              <tr>
+                <td>#7</td>
+                <td>Tibau</td>
+                <td>30 kg</td>
+                <td>THQ</td>
+                <td><span class="badge ativo">Ativo</span></td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Usuários</h3>
+            <a href="listarUsuarios.html">Ver lista</a>
+          </div>
+
+          <div class="user-stats">
+            <div>
+              <strong>3</strong>
+              <span>ADMIN</span>
+            </div>
+
+            <div>
+              <strong>4</strong>
+              <span>USER</span>
+            </div>
+          </div>
+
+          <div class="progress-box">
+            <p>Distribuição de usuários</p>
+            <div class="progress">
+              <div class="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+        <div class="panel-header">
+            <h3>Status dos Fretes</h3>
+        </div>
+
+        <div class="grafico-status">
+            <div class="barra">
+            <span>Entregues</span>
+            <div class="linha-grafico">
+                <div class="preenchimento entregue"></div>
+            </div>
+            <strong>65%</strong>
+            </div>
+
+            <div class="barra">
+            <span>Em transporte</span>
+            <div class="linha-grafico">
+                <div class="preenchimento transporte"></div>
+            </div>
+            <strong>25%</strong>
+            </div>
+
+            <div class="barra">
+            <span>Pendentes</span>
+            <div class="linha-grafico">
+                <div class="preenchimento pendente"></div>
+            </div>
+            <strong>10%</strong>
+            </div>
+        </div>
+        </div>     
+        <div class="panel full-width">
+  <div class="panel-header">
+    <h3>Atividade recente</h3>
+  </div>
+
+  <div class="atividade-lista">
+
+    <div class="atividade-item">
+      <div class="atividade-icon entregue"></div>
+
+      <div class="atividade-info">
+        <strong>Frete #32 entregue</strong>
+        <p>Mossoró • há 12 minutos</p>
+      </div>
+    </div>
+
+    <div class="atividade-item">
+      <div class="atividade-icon usuario"></div>
+
+      <div class="atividade-info">
+        <strong>Novo usuário cadastrado</strong>
+        <p>user3 • há 35 minutos</p>
+      </div>
+    </div>
+
+    <div class="atividade-item">
+      <div class="atividade-icon transporte"></div>
+
+      <div class="atividade-info">
+        <strong>Frete enviado para Tibau</strong>
+        <p>THQ Transportes • há 1 hora</p>
+      </div>
+    </div>
+
+    <div class="atividade-item">
+      <div class="atividade-icon alerta"></div>
+
+      <div class="atividade-info">
+        <strong>Frete pendente atualizado</strong>
+        <p>Areia Branca • há 2 horas</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+      </section>
+
+    </section>
+
+  </main>
+
+    <script>
+        const cards = document.querySelectorAll(".card");
+        const panels = document.querySelectorAll(".panel");
+        const barrasStatus = document.querySelectorAll(".preenchimento");
+
+        window.addEventListener("load", () => {
+            barrasStatus.forEach((barra, index) => {
+            setTimeout(() => {
+                barra.classList.add("animar");
+            }, 500 + index * 200);
+            });
+        });
+
+        window.addEventListener("load", () => {
+            cards.forEach((card, index) => {
+            setTimeout(() => {
+                card.classList.add("show");
+            }, index * 120);
+            });
+
+            panels.forEach((panel, index) => {
+            setTimeout(() => {
+                panel.classList.add("show");
+            }, index * 150);
+            });
+        });
+
+        function animarNumero(id, valorFinal, sufixo = "") {
+            const elemento = document.getElementById(id);
+            let valorAtual = 0;
+
+            const incremento = Math.ceil(valorFinal / 40);
+
+            const intervalo = setInterval(() => {
+            valorAtual += incremento;
+
+            if (valorAtual >= valorFinal) {
+                valorAtual = valorFinal;
+                clearInterval(intervalo);
+            }
+
+            elemento.innerText = valorAtual + sufixo;
+            }, 25);
+        }
+
+        animarNumero("totalFretes", 9);
+        animarNumero("totalUsuarios", 7);
+        animarNumero("pesoTotal", 191, " kg");
+        animarNumero("totalTransportadoras", 6);
+    </script>

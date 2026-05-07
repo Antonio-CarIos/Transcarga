@@ -1,0 +1,19 @@
+current directory: /home/lacum/Documentos/TEDP/transcarga/system/ruby/3.2.0/gems/debug-1.11.1/ext/debug
+/home/lacum/.asdf/installs/ruby/3.2.2/bin/ruby extconf.rb
+creating Makefile
+
+current directory: /home/lacum/Documentos/TEDP/transcarga/system/ruby/3.2.0/gems/debug-1.11.1/ext/debug
+make DESTDIR\= sitearchdir\=./.gem.20260505-9519-ywhd7n sitelibdir\=./.gem.20260505-9519-ywhd7n clean
+
+current directory: /home/lacum/Documentos/TEDP/transcarga/system/ruby/3.2.0/gems/debug-1.11.1/ext/debug
+make DESTDIR\= sitearchdir\=./.gem.20260505-9519-ywhd7n sitelibdir\=./.gem.20260505-9519-ywhd7n
+compiling debug.c
+compiling iseq_collector.c
+linking shared-object debug/debug.so
+
+current directory: /home/lacum/Documentos/TEDP/transcarga/system/ruby/3.2.0/gems/debug-1.11.1/ext/debug
+make DESTDIR\= sitearchdir\=./.gem.20260505-9519-ywhd7n sitelibdir\=./.gem.20260505-9519-ywhd7n install
+/usr/bin/install -c -m 0755 debug.so ./.gem.20260505-9519-ywhd7n/debug
+
+current directory: /home/lacum/Documentos/TEDP/transcarga/system/ruby/3.2.0/gems/debug-1.11.1/ext/debug
+make DESTDIR\= sitearchdir\=./.gem.20260505-9519-ywhd7n sitelibdir\=./.gem.20260505-9519-ywhd7n clean

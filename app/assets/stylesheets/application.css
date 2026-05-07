@@ -1,0 +1,174 @@
+/*
+ * This is a manifest file that'll be compiled into application.css.
+ *
+ * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
+ * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
+ * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
+ * depending on specificity.
+ *
+ * Consider organizing styles into separate files for maintainability.
+ */
+
+ /* app/assets/stylesheets/application.css */
+/*
+ *= require_tree .
+ *= require_self
+ */
+
+
+ :root {
+  --bg-main: #1A120B;
+  --bg-secondary: #3C2A21;
+  --yellow-main: #FBBF24;
+  --yellow-strong: #F59E0B;
+  --text-main: #F9FAFB;
+  --text-secondary: #D6D3D1;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: var(--bg-main);
+  color: var(--text-main);
+}
+
+/* HEADER */
+.cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  position: absolute;
+  width: 100%;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-icone {
+  background: var(--yellow-main);
+  color: var(--bg-main);
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.logo-img {
+  width: 75px;
+  height: 75px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* MENU */
+.menu a {
+  margin: 0 10px;
+  text-decoration: none;
+  color: var(--text-secondary);
+}
+
+.menu a:hover {
+  color: var(--yellow-main);
+}
+
+/* BOTÕES */
+.botao {
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.botao-principal {
+  background: var(--yellow-main);
+  color: var(--bg-main);
+}
+
+.botao-principal:hover {
+  background: var(--yellow-strong);
+}
+
+.botao-secundario {
+  background: var(--bg-secondary);
+  color: var(--text-main);
+}
+
+/* HERO COM IMAGEM */
+.entrada {
+  min-height: 100vh;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 100px 40px;
+
+  background:
+    linear-gradient(rgba(26,18,11,0.65), rgba(26,18,11,0.80)),
+    url('https://blogwlmscania.itaipumg.com.br/wp-content/uploads/2018/02/tipos-de-caminhao.jpg');
+
+  background-size: cover;
+  background-position: center;
+}
+
+/* TEXTO */
+.texto-entrada {
+  max-width: 500px;
+}
+
+.texto-entrada h2 {
+  font-size: 42px;
+}
+
+.texto-entrada p {
+  margin-top: 10px;
+  color: var(--text-secondary);
+}
+
+.botoes-entrada {
+    margin-top: 25px;
+    display: flex;
+    gap: 15px;
+}
+
+/* CARD */
+.card-cotacao {
+  background: white;
+  color: var(--bg-main);
+  padding: 25px;
+  border-radius: 15px;
+  width: 350px;
+}
+
+.linha {
+  display: flex;
+  gap: 10px;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.botao-enviar {
+  width: 100%;
+  padding: 12px;
+  background: var(--bg-main);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+.mensagem {
+    display: none;
+}

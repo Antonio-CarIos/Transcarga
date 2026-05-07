@@ -1,0 +1,28 @@
+<%# app/views/layouts/auth.html.erb %>
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+  <title>TransCarga</title>
+
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+
+  <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+
+  <%= stylesheet_link_tag "login", "data-turbo-track": "reload" %>
+
+  <%= javascript_include_tag "application",
+    "data-turbo-track": "reload",
+    defer: true %>
+
+  <link rel="icon" href="<%= asset_path 'aba.ico' %>">
+</head>
+
+<body>
+  <%= yield %>
+</body>
+</html>

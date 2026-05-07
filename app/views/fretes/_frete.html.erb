@@ -1,0 +1,44 @@
+<%# app/views/fretes/_frete.html.erb %>
+
+<style>
+  .frete-inline {
+    background: #3C2A21;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    border: 1px solid rgba(251, 191, 36, 0.1);
+  }
+
+  .frete-inline p {
+    margin: 6px 0;
+    color: #D6D3D1;
+    font-size: 14px;
+  }
+
+  .frete-inline strong {
+    color: #FBBF24;
+    font-weight: 600;
+  }
+</style>
+
+<div id="<%= dom_id frete %>" class="frete-inline">
+  <p>
+    <strong>Destino:</strong>
+    <%= frete.destino %>
+  </p>
+
+  <p>
+    <strong>Peso:</strong>
+    <%= frete.peso %> kg
+  </p>
+
+  <p>
+    <strong>Transportadora:</strong>
+    <%= frete.transportadora %>
+  </p>
+
+  <p>
+    <strong>Status:</strong>
+    <%= frete.status %>
+  </p>
+</div>

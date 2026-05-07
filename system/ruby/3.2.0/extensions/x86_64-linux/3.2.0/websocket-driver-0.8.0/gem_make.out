@@ -1,0 +1,18 @@
+current directory: /home/lacum/Documentos/TEDP/transcarga/system/ruby/3.2.0/gems/websocket-driver-0.8.0/ext/websocket-driver
+/home/lacum/.asdf/installs/ruby/3.2.2/bin/ruby extconf.rb
+creating Makefile
+
+current directory: /home/lacum/Documentos/TEDP/transcarga/system/ruby/3.2.0/gems/websocket-driver-0.8.0/ext/websocket-driver
+make DESTDIR\= sitearchdir\=./.gem.20260505-9519-7gsvst sitelibdir\=./.gem.20260505-9519-7gsvst clean
+
+current directory: /home/lacum/Documentos/TEDP/transcarga/system/ruby/3.2.0/gems/websocket-driver-0.8.0/ext/websocket-driver
+make DESTDIR\= sitearchdir\=./.gem.20260505-9519-7gsvst sitelibdir\=./.gem.20260505-9519-7gsvst
+compiling websocket_mask.c
+linking shared-object websocket_mask.so
+
+current directory: /home/lacum/Documentos/TEDP/transcarga/system/ruby/3.2.0/gems/websocket-driver-0.8.0/ext/websocket-driver
+make DESTDIR\= sitearchdir\=./.gem.20260505-9519-7gsvst sitelibdir\=./.gem.20260505-9519-7gsvst install
+/usr/bin/install -c -m 0755 websocket_mask.so ./.gem.20260505-9519-7gsvst
+
+current directory: /home/lacum/Documentos/TEDP/transcarga/system/ruby/3.2.0/gems/websocket-driver-0.8.0/ext/websocket-driver
+make DESTDIR\= sitearchdir\=./.gem.20260505-9519-7gsvst sitelibdir\=./.gem.20260505-9519-7gsvst clean

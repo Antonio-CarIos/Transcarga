@@ -1,0 +1,212 @@
+<%# app/views/fretes/show.html.erb %>
+
+<style>
+  .fretes-page {
+    padding: 100px 30px 30px 30px;
+    max-width: 800px;
+    margin: 0 auto;
+    min-height: 100vh;
+  }
+
+  .notice {
+    background: rgba(34, 197, 94, 0.1);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    color: #22c55e;
+    padding: 14px 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-size: 14px;
+  }
+
+  .detalhes-card {
+    background: #3C2A21;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(251, 191, 36, 0.1);
+  }
+
+  .detalhes-card h1 {
+    color: #F9FAFB;
+    font-size: 28px;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid rgba(251, 191, 36, 0.1);
+  }
+
+  .detalhes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+  }
+
+  .detalhe-item {
+    background: rgba(255, 255, 255, 0.02);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .detalhe-item strong {
+    display: block;
+    color: #FBBF24;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+
+  .detalhe-item span {
+    color: #F9FAFB;
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  .status-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .status-ativo {
+    background: rgba(34, 197, 94, 0.15);
+    color: #22c55e;
+  }
+
+  .status-pendente {
+    background: rgba(251, 191, 36, 0.15);
+    color: #FBBF24;
+  }
+
+  .status-finalizado {
+    background: rgba(59, 130, 246, 0.15);
+    color: #3b82f6;
+  }
+
+  .actions-bar {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn-edit {
+    background: #FBBF24;
+    color: #1A120B;
+    padding: 10px 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    transition: 0.3s;
+  }
+
+  .btn-edit:hover {
+    background: #F59E0B;
+    transform: translateY(-2px);
+  }
+
+  .btn-back {
+    color: #D6D3D1;
+    text-decoration: none;
+    font-size: 14px;
+    padding: 8px 16px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    transition: 0.3s;
+  }
+
+  .btn-back:hover {
+    border-color: #FBBF24;
+    color: #FBBF24;
+  }
+
+  .btn-delete {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    border: 2px solid #ef4444;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .btn-delete:hover {
+    background: #ef4444;
+    color: white;
+    transform: translateY(-2px);
+  }
+
+  .separator {
+    color: rgba(255, 255, 255, 0.3);
+  }
+
+  @media (max-width: 768px) {
+    .fretes-page {
+      padding: 100px 15px 30px 15px;
+    }
+    
+    .detalhes-card {
+      padding: 25px;
+    }
+    
+    .actions-bar {
+      flex-direction: column;
+    }
+    
+    .btn-edit, .btn-back, .btn-delete {
+      width: 100%;
+      text-align: center;
+    }
+  }
+</style>
+
+<div class="fretes-page">
+  <% if notice %>
+    <div class="notice"><%= notice %></div>
+  <% end %>
+
+  <div class="detalhes-card">
+    <h1>Frete #<%= @frete.id %></h1>
+
+    <div class="detalhes-grid">
+      <div class="detalhe-item">
+        <strong>Destino</strong>
+        <span><%= @frete.destino %></span>
+      </div>
+
+      <div class="detalhe-item">
+        <strong>Peso</strong>
+        <span><%= @frete.peso %> kg</span>
+      </div>
+
+      <div class="detalhe-item">
+        <strong>Transportadora</strong>
+        <span><%= @frete.transportadora %></span>
+      </div>
+
+      <div class="detalhe-item">
+        <strong>Status</strong>
+        <span class="status-badge status-<%= @frete.status&.downcase %>">
+          <%= @frete.status %>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions-bar">
+    <%= link_to "Editar", edit_frete_path(@frete), class: "btn-edit" %>
+    <span class="separator">|</span>
+    <%= link_to "Voltar", fretes_path, class: "btn-back" %>
+    <%= button_to "Excluir", @frete, 
+        method: :delete, 
+        class: "btn-delete",
+        form: { data: { turbo_confirm: "Tem certeza que deseja excluir?" } } %>
+  </div>
+</div>
